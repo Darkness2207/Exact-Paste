@@ -1,0 +1,669 @@
+{
+  "name": "exact-paste",
+  "displayName": "Exact Paste",
+  "description": "Precise clipboard insertion with granular undo, adjustable speed, and resumable sessions.",
+  "version": "1.3.2",
+  "publisher": "darkness2207",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "exactPaste.play.en",
+        "title": "Exact Paste: Start Insertion",
+        "icon": "$(play)"
+      },
+      {
+        "command": "exactPaste.pause.en",
+        "title": "Exact Paste: Pause",
+        "icon": "$(debug-pause)"
+      },
+      {
+        "command": "exactPaste.resume.en",
+        "title": "Exact Paste: Resume",
+        "icon": "$(play)"
+      },
+      {
+        "command": "exactPaste.stop.en",
+        "title": "Exact Paste: Stop & Keep Remaining",
+        "icon": "$(debug-stop)"
+      },
+      {
+        "command": "exactPaste.mode.en",
+        "title": "Exact Paste: Default Insertion Mode",
+        "icon": "$(list-unordered)"
+      },
+      {
+        "command": "exactPaste.speed.en",
+        "title": "Exact Paste: Insertion Speed",
+        "icon": "$(dashboard)"
+      },
+      {
+        "command": "exactPaste.copyRemaining.en",
+        "title": "Exact Paste: Copy Remaining Text",
+        "icon": "$(copy)"
+      },
+      {
+        "command": "exactPaste.discard.en",
+        "title": "Exact Paste: Cancel & Clear Buffer",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "exactPaste.preview.en",
+        "title": "Exact Paste: Preview Clipboard",
+        "icon": "$(preview)"
+      },
+      {
+        "command": "exactPaste.clear.en",
+        "title": "Exact Paste: Clear Clipboard & History",
+        "icon": "$(clear-all)"
+      },
+      {
+        "command": "exactPaste.language.en",
+        "title": "Exact Paste: Language",
+        "icon": "$(globe)"
+      },
+      {
+        "command": "exactPaste.guide.en",
+        "title": "Exact Paste: Getting Started",
+        "icon": "$(book)"
+      },
+      {
+        "command": "exactPaste.insert.en",
+        "title": "Exact Paste: Insert Clipboard (Choose Mode)"
+      },
+      {
+        "command": "exactPaste.persistence.en",
+        "title": "Exact Paste: Session Storage",
+        "icon": "$(save)"
+      },
+      {
+        "command": "exactPaste.play.vi",
+        "title": "Exact Paste: Bắt đầu chèn",
+        "icon": "$(play)"
+      },
+      {
+        "command": "exactPaste.pause.vi",
+        "title": "Exact Paste: Tạm dừng",
+        "icon": "$(debug-pause)"
+      },
+      {
+        "command": "exactPaste.resume.vi",
+        "title": "Exact Paste: Tiếp tục",
+        "icon": "$(play)"
+      },
+      {
+        "command": "exactPaste.stop.vi",
+        "title": "Exact Paste: Dừng và giữ phần còn lại",
+        "icon": "$(debug-stop)"
+      },
+      {
+        "command": "exactPaste.mode.vi",
+        "title": "Exact Paste: Chế độ chèn mặc định",
+        "icon": "$(list-unordered)"
+      },
+      {
+        "command": "exactPaste.speed.vi",
+        "title": "Exact Paste: Tốc độ chèn",
+        "icon": "$(dashboard)"
+      },
+      {
+        "command": "exactPaste.copyRemaining.vi",
+        "title": "Exact Paste: Sao chép phần chưa chèn",
+        "icon": "$(copy)"
+      },
+      {
+        "command": "exactPaste.discard.vi",
+        "title": "Exact Paste: Hủy và xóa bộ nhớ chèn",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "exactPaste.preview.vi",
+        "title": "Exact Paste: Xem trước clipboard",
+        "icon": "$(preview)"
+      },
+      {
+        "command": "exactPaste.clear.vi",
+        "title": "Exact Paste: Xóa clipboard và lịch sử",
+        "icon": "$(clear-all)"
+      },
+      {
+        "command": "exactPaste.language.vi",
+        "title": "Exact Paste: Ngôn ngữ",
+        "icon": "$(globe)"
+      },
+      {
+        "command": "exactPaste.guide.vi",
+        "title": "Exact Paste: Hướng dẫn sử dụng",
+        "icon": "$(book)"
+      },
+      {
+        "command": "exactPaste.insert.vi",
+        "title": "Exact Paste: Chèn clipboard (chọn chế độ)"
+      },
+      {
+        "command": "exactPaste.persistence.vi",
+        "title": "Exact Paste: Lưu tiến trình",
+        "icon": "$(save)"
+      },
+      {
+        "command": "exactPaste.newInsertion.en",
+        "title": "Exact Paste: Start New Insertion",
+        "icon": "$(add)"
+      },
+      {
+        "command": "exactPaste.restore.en",
+        "title": "Exact Paste: Restore Saved Session",
+        "icon": "$(history)"
+      },
+      {
+        "command": "exactPaste.shortcuts.en",
+        "title": "Exact Paste: Keyboard Shortcuts",
+        "icon": "$(keyboard)"
+      },
+      {
+        "command": "exactPaste.newInsertion.vi",
+        "title": "Exact Paste: Bắt đầu lượt chèn mới",
+        "icon": "$(add)"
+      },
+      {
+        "command": "exactPaste.restore.vi",
+        "title": "Exact Paste: Khôi phục tiến trình",
+        "icon": "$(history)"
+      },
+      {
+        "command": "exactPaste.shortcuts.vi",
+        "title": "Exact Paste: Phím tắt",
+        "icon": "$(keyboard)"
+      },
+      {
+        "command": "exactPaste.toggle",
+        "title": "Exact Paste: Play / Pause / Resume — Bắt đầu / Tạm dừng / Tiếp tục"
+      },
+      {
+        "command": "exactPaste.stop",
+        "title": "Exact Paste: Stop & Keep Remaining — Dừng và giữ lại"
+      },
+      {
+        "command": "exactPaste.pause",
+        "title": "Exact Paste: Pause — Tạm dừng"
+      },
+      {
+        "command": "exactPaste.resume",
+        "title": "Exact Paste: Resume — Tiếp tục"
+      },
+      {
+        "command": "exactPaste.newInsertion",
+        "title": "Exact Paste: Start New Insertion — Bắt đầu lượt mới"
+      },
+      {
+        "command": "exactPaste.restore",
+        "title": "Exact Paste: Restore Saved Session — Khôi phục"
+      },
+      {
+        "command": "exactPaste.feedback.en",
+        "title": "Exact Paste: Support & Feedback",
+        "icon": "$(mail)"
+      },
+      {
+        "command": "exactPaste.feedback.vi",
+        "title": "Exact Paste: Hỗ trợ và góp ý",
+        "icon": "$(mail)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "exactPaste.play.en",
+          "when": "exactPaste.language != vi && (!editorReadonly && exactPaste.state != running && exactPaste.state != paused && exactPaste.state != held && exactPaste.state != preparing)",
+          "group": "navigation@30"
+        },
+        {
+          "command": "exactPaste.pause.en",
+          "when": "exactPaste.language != vi && (exactPaste.state == running)",
+          "group": "navigation@30"
+        },
+        {
+          "command": "exactPaste.resume.en",
+          "when": "exactPaste.language != vi && (exactPaste.state == paused || exactPaste.state == held)",
+          "group": "navigation@30"
+        },
+        {
+          "command": "exactPaste.play.vi",
+          "when": "exactPaste.language == vi && (!editorReadonly && exactPaste.state != running && exactPaste.state != paused && exactPaste.state != held && exactPaste.state != preparing)",
+          "group": "navigation@30"
+        },
+        {
+          "command": "exactPaste.pause.vi",
+          "when": "exactPaste.language == vi && (exactPaste.state == running)",
+          "group": "navigation@30"
+        },
+        {
+          "command": "exactPaste.resume.vi",
+          "when": "exactPaste.language == vi && (exactPaste.state == paused || exactPaste.state == held)",
+          "group": "navigation@30"
+        },
+        {
+          "submenu": "exactPaste.menu",
+          "when": "!editorReadonly || exactPaste.state == running || exactPaste.state == paused || exactPaste.state == held",
+          "group": "navigation@31"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "exactPaste.insert.en",
+          "when": "exactPaste.language != vi && (editorTextFocus && !editorReadonly && exactPaste.state == idle)",
+          "group": "9_cutcopypaste@4"
+        },
+        {
+          "command": "exactPaste.insert.vi",
+          "when": "exactPaste.language == vi && (editorTextFocus && !editorReadonly && exactPaste.state == idle)",
+          "group": "9_cutcopypaste@4"
+        }
+      ],
+      "exactPaste.menu": [
+        {
+          "command": "exactPaste.preview.en",
+          "when": "exactPaste.language != vi",
+          "group": "1_clipboard@1"
+        },
+        {
+          "command": "exactPaste.clear.en",
+          "when": "exactPaste.language != vi",
+          "group": "1_clipboard@2"
+        },
+        {
+          "command": "exactPaste.stop.en",
+          "when": "exactPaste.language != vi && (exactPaste.state == running)",
+          "group": "2_buffer@1"
+        },
+        {
+          "command": "exactPaste.copyRemaining.en",
+          "when": "exactPaste.language != vi && (exactPaste.state == held || exactPaste.state == paused)",
+          "group": "2_buffer@2"
+        },
+        {
+          "command": "exactPaste.discard.en",
+          "when": "exactPaste.language != vi && (exactPaste.state == held || exactPaste.state == paused || exactPaste.state == running)",
+          "group": "2_buffer@3"
+        },
+        {
+          "command": "exactPaste.mode.en",
+          "when": "exactPaste.language != vi",
+          "group": "3_settings@1"
+        },
+        {
+          "command": "exactPaste.speed.en",
+          "when": "exactPaste.language != vi",
+          "group": "3_settings@2"
+        },
+        {
+          "command": "exactPaste.persistence.en",
+          "when": "exactPaste.language != vi",
+          "group": "3_settings@3"
+        },
+        {
+          "command": "exactPaste.language.en",
+          "when": "exactPaste.language != vi",
+          "group": "4_help@1"
+        },
+        {
+          "command": "exactPaste.guide.en",
+          "when": "exactPaste.language != vi",
+          "group": "4_help@2"
+        },
+        {
+          "command": "exactPaste.preview.vi",
+          "when": "exactPaste.language == vi",
+          "group": "1_clipboard@1"
+        },
+        {
+          "command": "exactPaste.clear.vi",
+          "when": "exactPaste.language == vi",
+          "group": "1_clipboard@2"
+        },
+        {
+          "command": "exactPaste.stop.vi",
+          "when": "exactPaste.language == vi && (exactPaste.state == running)",
+          "group": "2_buffer@1"
+        },
+        {
+          "command": "exactPaste.copyRemaining.vi",
+          "when": "exactPaste.language == vi && (exactPaste.state == held || exactPaste.state == paused)",
+          "group": "2_buffer@2"
+        },
+        {
+          "command": "exactPaste.discard.vi",
+          "when": "exactPaste.language == vi && (exactPaste.state == held || exactPaste.state == paused || exactPaste.state == running)",
+          "group": "2_buffer@3"
+        },
+        {
+          "command": "exactPaste.mode.vi",
+          "when": "exactPaste.language == vi",
+          "group": "3_settings@1"
+        },
+        {
+          "command": "exactPaste.speed.vi",
+          "when": "exactPaste.language == vi",
+          "group": "3_settings@2"
+        },
+        {
+          "command": "exactPaste.persistence.vi",
+          "when": "exactPaste.language == vi",
+          "group": "3_settings@3"
+        },
+        {
+          "command": "exactPaste.language.vi",
+          "when": "exactPaste.language == vi",
+          "group": "4_help@1"
+        },
+        {
+          "command": "exactPaste.guide.vi",
+          "when": "exactPaste.language == vi",
+          "group": "4_help@2"
+        },
+        {
+          "command": "exactPaste.newInsertion.en",
+          "when": "exactPaste.language != vi && (exactPaste.state == paused || exactPaste.state == held)",
+          "group": "2_buffer@4"
+        },
+        {
+          "command": "exactPaste.restore.en",
+          "when": "exactPaste.language != vi && (exactPaste.state == paused || exactPaste.state == held)",
+          "group": "2_buffer@5"
+        },
+        {
+          "command": "exactPaste.shortcuts.en",
+          "when": "exactPaste.language != vi",
+          "group": "4_help@3"
+        },
+        {
+          "command": "exactPaste.newInsertion.vi",
+          "when": "exactPaste.language == vi && (exactPaste.state == paused || exactPaste.state == held)",
+          "group": "2_buffer@4"
+        },
+        {
+          "command": "exactPaste.restore.vi",
+          "when": "exactPaste.language == vi && (exactPaste.state == paused || exactPaste.state == held)",
+          "group": "2_buffer@5"
+        },
+        {
+          "command": "exactPaste.shortcuts.vi",
+          "when": "exactPaste.language == vi",
+          "group": "4_help@3"
+        },
+        {
+          "command": "exactPaste.feedback.en",
+          "when": "exactPaste.language != vi",
+          "group": "4_help@4"
+        },
+        {
+          "command": "exactPaste.feedback.vi",
+          "when": "exactPaste.language == vi",
+          "group": "4_help@4"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "exactPaste.play.en",
+          "when": "exactPaste.language != vi"
+        },
+        {
+          "command": "exactPaste.pause.en",
+          "when": "exactPaste.language != vi"
+        },
+        {
+          "command": "exactPaste.resume.en",
+          "when": "exactPaste.language != vi"
+        },
+        {
+          "command": "exactPaste.stop.en",
+          "when": "exactPaste.language != vi && exactPaste.state == running"
+        },
+        {
+          "command": "exactPaste.mode.en",
+          "when": "exactPaste.language != vi"
+        },
+        {
+          "command": "exactPaste.speed.en",
+          "when": "exactPaste.language != vi"
+        },
+        {
+          "command": "exactPaste.copyRemaining.en",
+          "when": "exactPaste.language != vi"
+        },
+        {
+          "command": "exactPaste.discard.en",
+          "when": "exactPaste.language != vi"
+        },
+        {
+          "command": "exactPaste.preview.en",
+          "when": "exactPaste.language != vi"
+        },
+        {
+          "command": "exactPaste.clear.en",
+          "when": "exactPaste.language != vi"
+        },
+        {
+          "command": "exactPaste.language.en",
+          "when": "exactPaste.language != vi"
+        },
+        {
+          "command": "exactPaste.guide.en",
+          "when": "exactPaste.language != vi"
+        },
+        {
+          "command": "exactPaste.insert.en",
+          "when": "exactPaste.language != vi"
+        },
+        {
+          "command": "exactPaste.persistence.en",
+          "when": "exactPaste.language != vi"
+        },
+        {
+          "command": "exactPaste.play.vi",
+          "when": "exactPaste.language == vi"
+        },
+        {
+          "command": "exactPaste.pause.vi",
+          "when": "exactPaste.language == vi"
+        },
+        {
+          "command": "exactPaste.resume.vi",
+          "when": "exactPaste.language == vi"
+        },
+        {
+          "command": "exactPaste.stop.vi",
+          "when": "exactPaste.language == vi && exactPaste.state == running"
+        },
+        {
+          "command": "exactPaste.mode.vi",
+          "when": "exactPaste.language == vi"
+        },
+        {
+          "command": "exactPaste.speed.vi",
+          "when": "exactPaste.language == vi"
+        },
+        {
+          "command": "exactPaste.copyRemaining.vi",
+          "when": "exactPaste.language == vi"
+        },
+        {
+          "command": "exactPaste.discard.vi",
+          "when": "exactPaste.language == vi"
+        },
+        {
+          "command": "exactPaste.preview.vi",
+          "when": "exactPaste.language == vi"
+        },
+        {
+          "command": "exactPaste.clear.vi",
+          "when": "exactPaste.language == vi"
+        },
+        {
+          "command": "exactPaste.language.vi",
+          "when": "exactPaste.language == vi"
+        },
+        {
+          "command": "exactPaste.guide.vi",
+          "when": "exactPaste.language == vi"
+        },
+        {
+          "command": "exactPaste.insert.vi",
+          "when": "exactPaste.language == vi"
+        },
+        {
+          "command": "exactPaste.persistence.vi",
+          "when": "exactPaste.language == vi"
+        },
+        {
+          "command": "exactPaste.newInsertion.en",
+          "when": "exactPaste.language != vi && (exactPaste.state == paused || exactPaste.state == held)"
+        },
+        {
+          "command": "exactPaste.restore.en",
+          "when": "exactPaste.language != vi && (exactPaste.state == paused || exactPaste.state == held)"
+        },
+        {
+          "command": "exactPaste.shortcuts.en",
+          "when": "exactPaste.language != vi"
+        },
+        {
+          "command": "exactPaste.newInsertion.vi",
+          "when": "exactPaste.language == vi && (exactPaste.state == paused || exactPaste.state == held)"
+        },
+        {
+          "command": "exactPaste.restore.vi",
+          "when": "exactPaste.language == vi && (exactPaste.state == paused || exactPaste.state == held)"
+        },
+        {
+          "command": "exactPaste.shortcuts.vi",
+          "when": "exactPaste.language == vi"
+        },
+        {
+          "command": "exactPaste.toggle",
+          "when": "false"
+        },
+        {
+          "command": "exactPaste.stop",
+          "when": "false"
+        },
+        {
+          "command": "exactPaste.pause",
+          "when": "false"
+        },
+        {
+          "command": "exactPaste.resume",
+          "when": "false"
+        },
+        {
+          "command": "exactPaste.newInsertion",
+          "when": "false"
+        },
+        {
+          "command": "exactPaste.restore",
+          "when": "false"
+        },
+        {
+          "command": "exactPaste.feedback.en",
+          "when": "exactPaste.language != vi"
+        },
+        {
+          "command": "exactPaste.feedback.vi",
+          "when": "exactPaste.language == vi"
+        }
+      ]
+    },
+    "submenus": [
+      {
+        "id": "exactPaste.menu",
+        "label": "Exact Paste",
+        "icon": "$(chevron-down)"
+      }
+    ],
+    "configuration": {
+      "title": "Exact Paste",
+      "properties": {
+        "exactPaste.mode": {
+          "type": "string",
+          "enum": [
+            "line",
+            "word",
+            "character"
+          ],
+          "enumDescriptions": [
+            "By line / Theo dòng",
+            "By word or symbol group / Theo cụm từ hoặc nhóm ký hiệu",
+            "By Unicode code point / Theo điểm mã Unicode"
+          ],
+          "default": "word",
+          "description": "Default insertion mode. / Chế độ chèn mặc định.",
+          "scope": "application"
+        },
+        "exactPaste.delayMs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2000,
+          "default": 20,
+          "description": "Delay between insertion steps in milliseconds. / Thời gian chờ giữa các bước chèn (ms).",
+          "scope": "application"
+        },
+        "exactPaste.persistSessions": {
+          "type": "boolean",
+          "default": true,
+          "scope": "application",
+          "description": "Save unfinished clipboard text locally in plaintext workspace storage. / Lưu văn bản chưa chèn cục bộ dạng thuần trong bộ nhớ workspace."
+        }
+      }
+    },
+    "keybindings": [
+      {
+        "command": "exactPaste.toggle",
+        "key": "ctrl+alt+shift+p",
+        "mac": "cmd+alt+shift+p",
+        "when": "editorTextFocus && !editorReadonly && exactPaste.state != preparing"
+      },
+      {
+        "command": "exactPaste.stop",
+        "key": "ctrl+alt+shift+s",
+        "mac": "cmd+alt+shift+s",
+        "when": "editorTextFocus && exactPaste.state == running"
+      }
+    ]
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Darkness_vn"
+  },
+  "icon": "icon.png",
+  "pricing": "Free",
+  "extensionKind": [
+    "ui"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "keywords": [
+    "clipboard",
+    "paste",
+    "undo",
+    "productivity"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Darkness2207/Exact-Paste.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Darkness2207/Exact-Paste/issues",
+    "email": "darkness3806.working@gmail.com"
+  },
+  "homepage": "https://github.com/Darkness2207/Exact-Paste"
+}

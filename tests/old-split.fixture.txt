@@ -1,0 +1,6 @@
+function normalizeEol(text, eol) { return text.replace(/\r\n|\r|\n/g, eol); }
+function splitUnits(text, mode) {
+    if (mode === 'character') return text.match(/\r\n|[\s\S]/gu) || [];
+    if (mode === 'word') return text.match(/\r\n|[\r\n]|[\p{L}\p{M}\p{N}_]+[ \t]*|[^\s\p{L}\p{M}\p{N}_]+[ \t]*|[^\S\r\n]+/gu) || [];
+    return text.match(/[^\r\n]*(?:\r\n|\r|\n)|[^\r\n]+/g) || [];
+}

@@ -1,0 +1,12 @@
+tests/**
+BUILD.md
+.vscode/**
+.git/**
+*.vsix
+
+.gitignore
+.env
+.env.*
+*.log
+*.zip
+coverage/**
