@@ -43,6 +43,7 @@ Clear Clipboard & History asks for confirmation. On Windows it calls a fixed Pow
 By default unfinished text is stored in plaintext in VS Code workspace storage, with target URI, offset, step count and document hash. It is checkpointed approximately every 500 ms and when paused/stopped or cleanly deactivated. Save the target yourself: this extension does not save documents automatically. On restart in the same workspace/window storage, Resume requires the exact document contents and URI; it never auto-inserts. If a crash, unsaved file, or edit causes a mismatch, Resume is blocked. Copy Remaining may offer a warning about overlap; manually check before pasting. Untitled files may not be recoverable. Session Storage can disable disk persistence. Completion or Cancel & Clear Buffer removes the logical checkpoint, not a forensic secure erase. No automatic network calls, telemetry or account needed. Support links open your browser or mail app only when requested. See PRIVACY.md.
 
 Limits: 500,000 UTF-16 units, 20,000 insertion steps; desktop VS Code 1.75+ (real-host compatibility still to be tested). Normalization changes line endings to the target EOL. Undo mode controls grouping, not physical keystrokes. Other extensions may modify the document; Exact Paste stops rather than automatically undoing.
+Developed for fun by Darkness from Vietnam, hoping for your support (or maybe not :v).
 
 ## Hướng dẫn sử dụng (Tiếng Việt)
 
@@ -85,3 +86,6 @@ Xóa clipboard và lịch sử cần xác nhận. Windows có thể từ chối 
 Mặc định lưu phần văn bản chưa chèn dạng thuần vào vùng lưu cục bộ workspace của VS Code, kèm URI, vị trí, số bước và hash tài liệu. Ghi khoảng mỗi 500 ms, khi dừng/tạm dừng và khi extension kết thúc bình thường. Hãy tự lưu tài liệu. Khi mở lại cùng vùng lưu workspace/cửa sổ, chỉ tiếp tục nếu URI và nội dung tài liệu khớp; không tự chèn. Nếu crash, file chưa lưu hoặc tài liệu đã đổi, Resume bị chặn; khi sao chép phần còn lại đã lưu cần kiểm tra có trùng không. File Untitled có thể không khôi phục được. Có thể tắt lưu đĩa trong Lưu tiến trình. Hoàn tất hoặc hủy sẽ xóa bản lưu logic, không phải xóa dữ liệu pháp y. Không tự gửi mạng, không tài khoản, không telemetry. Liên kết hỗ trợ chỉ mở trình duyệt hoặc email khi bạn chọn. Xem PRIVACY.md.
 
 Giới hạn: 500.000 đơn vị UTF-16, 20.000 bước. Chỉ hỗ trợ VS Code desktop; phiên bản tối thiểu khai báo 1.75, cần QA thực tế. Lịch sử Undo là tiện ích chỉnh sửa, không chứng minh tác giả. MIT: được dùng, sửa và phân phối theo điều kiện giấy phép.
+
+
+Mình đến từ Thăng Long University ,cảm ơn vì đã ghé thăm (^.^)
